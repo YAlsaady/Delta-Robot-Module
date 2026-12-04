@@ -1,0 +1,33 @@
+[project]
+name = "delta-robot-control"
+version = "0.1.0"
+description = "Python interface for controlling an igus Delta Robot over Modbus TCP"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Yaman Alsaady" }
+]
+dependencies = [
+    "pyModbusTCP>=0.3.0",
+    "delta-endeffector-control"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5"
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
