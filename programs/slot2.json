@@ -1,0 +1,102 @@
+{
+	"program": [
+		{"step": "1",
+		"function": "lin",
+		"args": [[-0.04, -0.14, 280.92],100],
+		"endeffector": "suction",
+		"endeff_args": [0, 110]
+		},
+		{"step": "2",
+		"function": "lin",
+		"args": [[49.99, -64.08, 251.0],100],
+		"endeffector": "suction",
+		"endeff_args": [0, 110]
+		},
+		{"step": "3",
+		"function": "lin",
+		"args": [[115.12, -194.09, 245.5],100],
+		"endeffector": "suction",
+		"endeff_args": [0, 110]
+		},
+		{"step": "4",
+		"function": "lin",
+		"args": [[115.12, -194.09, 245.5],100],
+		"endeffector": "suction",
+		"endeff_args": [0, 110]
+		},
+		{"step": "5",
+		"function": "srch",
+		"args": [[115.12, -194.09, 245.5], [115.12, -194.09, 191.5]],
+		"endeffector": "suction",
+		"endeff_args": [1, 110]
+		},
+		{"step": "6",
+		"function": "lin",
+		"args": [[49.99, -4.09, 245.5],100,"transport"],
+		"endeffector": "suction",
+		"endeff_args": [1, 110]
+		},
+		{"step": "7",
+		"function": "lin",
+		"args": [[-220.0, -54.09, 243.5],100,"transport"],
+		"endeffector": "suction",
+		"endeff_args": [1, 110]
+		},
+		{"step": "8",
+		"function": "lin",
+		"args": [[-290.0, -54.09, 243.5],100,"transport"],
+		"endeffector": "suction",
+		"endeff_args": [1, 110]
+		},
+		{"step": "9",
+		"function": "lin",
+		"args": [[-360.02, -49.59, 243.51],100,"transport"],
+		"endeffector": "suction",
+		"endeff_args": [1, 110]
+		},
+		{"step": "10",
+		"function": "lin",
+		"args": [[-360.02, -49.59, 243.51],100,"transport"],
+		"endeffector": "suction",
+		"endeff_args": [1, 110]
+		},
+		{"step": "11",
+		"function": "lin",
+		"args": [[-360.02, -49.59, 248.51],100],
+		"endeffector": "suction",
+		"endeff_args": [2, 110]
+		},
+		{"step": "12",
+		"function": "lin",
+		"args": [[-360.02, -49.59, 243.51],100,"drop"],
+		"endeffector": "suction",
+		"endeff_args": [2, 110]
+		},
+		{"step": "13",
+		"function": "lin",
+		"args": [[-90.01, -54.09, 243.51],100],
+		"endeffector": "suction",
+		"endeff_args": [2, 110]
+		},
+		{"step": "14",
+		"function": "lin",
+		"args": [[-90.01, -54.09, 240.0],100],
+		"endeffector": "suction",
+		"endeff_args": [2, 110]
+		},
+		{"step": "15",
+		"function": "lin",
+		"args": [[-0.01, -4.09, 233.51],100],
+		"endeffector": "suction",
+		"endeff_args": [0, 110]
+		},
+		{"step": "16",
+		"function": "lin",
+		"args": [[-0.04, -0.14, 280.92],100],
+		"endeffector": "suction",
+		"endeff_args": [0, 110]
+		}
+	]
+
+}
+
