@@ -53,6 +53,7 @@ the Asset Administration Shell (AAS) integration use the module.
 | [`delta_robot_control/`](delta_robot_control/) | Modbus TCP robot control and JSON program runner |
 | [`delta_opcua_server/`](delta_opcua_server/) | OPC UA server (`delta-opcua-server`) |
 | [`delta_opcua_client/`](delta_opcua_client/) | OPC UA client for order execution, with example |
+| [`firmware/delta_endeffector/`](firmware/delta_endeffector/) | ESP32 Arduino firmware of the end effector |
 | [`programs/`](programs/) | Pick-and-place programs, one per card slot |
 
 ## Hardware
@@ -60,11 +61,13 @@ the Asset Administration Shell (AAS) integration use the module.
 | Component | Connection | Default |
 | --- | --- | --- |
 | igus Delta Robot controller | Modbus TCP | `192.168.3.11:502`, unit 1 |
-| End effector ESP32 | USB serial, 115200 baud | `/dev/ttyUSB0` |
+| End effector ESP32 ([firmware](firmware/delta_endeffector/)) | USB serial, 115200 baud | `/dev/ttyUSB0` |
 | Card sensor | Digital input 1 of the robot controller | — |
 
-The end effector carries a suction cup on a rotation servo. A gripper servo
-can be mounted instead; the software supports both.
+The end effector carries a suction cup on a rotation servo. Two 3/2-way
+valves and an MPX5100 pressure sensor keep the vacuum in a two-point control.
+A gripper servo can be mounted instead of the suction cup; the software
+supports both.
 
 ## Installation
 

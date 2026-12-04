@@ -2,7 +2,8 @@
 
 Serial client for the ESP32 that drives the Delta Robot's end effector: a
 suction cup on a rotation servo, or a gripper mounted instead of the suction
-cup.
+cup. The matching firmware is in
+[`firmware/delta_endeffector/`](../firmware/delta_endeffector/).
 
 ## Serial protocol
 
