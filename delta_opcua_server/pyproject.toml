@@ -1,0 +1,24 @@
+[project]
+name = "delta-opcua-server"
+version = "0.1.0"
+description = "OPC UA server for the igus Delta Robot"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Yaman Alsaady" }
+]
+dependencies = [
+    "asyncua==1.2b2",
+    "delta-robot-control",
+    "delta-endeffector-control"
+]
+
+[project.scripts]
+delta-opcua-server = "delta_opcua_server.server:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
