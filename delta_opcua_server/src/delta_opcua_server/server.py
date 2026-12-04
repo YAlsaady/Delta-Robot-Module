@@ -62,7 +62,7 @@ async def async_main(config: ServerConfig = CONFIG) -> None:
     namespace_index = await server.register_namespace(config.opcua_namespace)
 
     nodes = await create_nodes(server, namespace_index)
-    await register_methods(nodes, robot, namespace_index)
+    await register_methods(nodes, robot, namespace_index, config.program_dir)
 
     logger.info("Starting OPC UA server at %s", config.opcua_endpoint)
 

@@ -72,6 +72,7 @@ async def register_methods(
     nodes: DeltaRobotNodes,
     robot: DeltaRobotControl,
     namespace_index: int,
+    program_dir: Path,
 ) -> None:
     @uamethod
     async def enable(parent) -> bool:
@@ -186,7 +187,7 @@ async def register_methods(
         if slot < 1:
             logger.warning("PrepareCard rejected invalid slot number %s", slot_num)
             return False
-        return await _run_bool(robot.run_program_file, Path("programs") / f"slot{slot}.json")
+        return await _run_bool(robot.run_program_file, program_dir / f"slot{slot}.json")
 
     @uamethod
     async def control_endeffector(
@@ -485,7 +486,7 @@ async def register_methods(
             _arg(
                 "Slot Number",
                 ua.ObjectIds.Int64,
-                "Card slot to pick from (1 or higher). Runs programs/slot<N>.json.",
+                "Card slot to pick from (1 or higher). Runs slot<N>.json from the program directory.",
             )
         ],
         [_bool_output("True if the program was started.")],
