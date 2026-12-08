@@ -1,0 +1,26 @@
+# Template: install with the commands in the module README ("Autostart"),
+# which replace @USER@ and @MODULE_DIR@.
+#
+# The robot runs a reference move when the server starts. The service is
+# therefore never restarted automatically; start it again by hand after
+# checking the work area.
+[Unit]
+Description=Digital Factory Delta Robot Module OPC UA server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=@USER@
+SupplementaryGroups=dialout
+WorkingDirectory=@MODULE_DIR@
+EnvironmentFile=-@MODULE_DIR@/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=@MODULE_DIR@/.venv/bin/delta-opcua-server
+# SIGINT lets the server close the robot connection.
+KillSignal=SIGINT
+TimeoutStopSec=15
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

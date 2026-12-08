@@ -55,6 +55,7 @@ the Asset Administration Shell (AAS) integration use the module.
 | [`delta_opcua_client/`](delta_opcua_client/) | OPC UA client for order execution, with example |
 | [`firmware/delta_endeffector/`](firmware/delta_endeffector/) | ESP32 Arduino firmware of the end effector |
 | [`programs/`](programs/) | Pick-and-place programs, one per card slot |
+| [`systemd/`](systemd/) | systemd unit template for the server |
 
 ## Hardware
 
@@ -124,6 +125,40 @@ unless `DELTA_EE_ENABLED=false`, the end effector.
 
 The [client example](delta_opcua_client/example.py) picks a card from slot 1
 and waits until the robot is idle again.
+
+## Autostart
+
+[`systemd/delta-opcua-server.service`](systemd/delta-opcua-server.service)
+is a unit template that starts `delta-opcua-server` at boot. It reads its
+configuration from `.env` in the module directory (one `NAME=value` per line,
+see [Configuration](#configuration)); set at least `DELTA_EE_PORT` there. The
+service user must be allowed to open the serial port (`dialout`).
+
+**With the service enabled, the robot runs its reference move whenever the
+module computer boots.** Enable it only if the work area is guaranteed to be
+clear at that time. The service is never restarted automatically: after a
+failure, check the work area and start it by hand.
+
+Run the commands from the module directory as the user that owns the virtual
+environment. They replace the placeholders in the templates and install them
+into `/etc/systemd/system/`:
+
+```bash
+for unit in systemd/*.service; do
+    sed -e "s|@USER@|$USER|g" -e "s|@HOME@|$HOME|g" -e "s|@MODULE_DIR@|$PWD|g" "$unit" \
+        | sudo tee "/etc/systemd/system/$(basename "$unit")" > /dev/null
+done
+sudo systemctl daemon-reload
+sudo systemctl enable --now delta-opcua-server.service
+```
+
+```bash
+systemctl status delta-opcua-server
+journalctl -u delta-opcua-server -f
+sudo systemctl stop delta-opcua-server
+```
+
+Stopping the service sends `SIGINT`, which closes the robot connection.
 
 ## OPC UA interface
 
