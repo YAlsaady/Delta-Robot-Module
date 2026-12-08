@@ -1,6 +1,3 @@
-# Template: install with the commands in the module README ("Autostart"),
-# which replace @USER@ and @MODULE_DIR@.
-#
 # The robot runs a reference move when the server starts. The service is
 # therefore never restarted automatically; start it again by hand after
 # checking the work area.
@@ -11,12 +8,12 @@ Wants=network-online.target
 
 [Service]
 Type=exec
-User=@USER@
+User=technikum
 SupplementaryGroups=dialout
-WorkingDirectory=@MODULE_DIR@
-EnvironmentFile=-@MODULE_DIR@/.env
+WorkingDirectory=/home/technikum/src/Delta-Robot-Module
+EnvironmentFile=-/home/technikum/src/Delta-Robot-Module/.env
 Environment=PYTHONUNBUFFERED=1
-ExecStart=@MODULE_DIR@/.venv/bin/delta-opcua-server
+ExecStart=/home/technikum/src/Delta-Robot-Module/.venv/bin/delta-opcua-server
 # SIGINT lets the server close the robot connection.
 KillSignal=SIGINT
 TimeoutStopSec=15

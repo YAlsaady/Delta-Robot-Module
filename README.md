@@ -55,7 +55,7 @@ the Asset Administration Shell (AAS) integration use the module.
 | [`delta_opcua_client/`](delta_opcua_client/) | OPC UA client for order execution, with example |
 | [`firmware/delta_endeffector/`](firmware/delta_endeffector/) | ESP32 Arduino firmware of the end effector |
 | [`programs/`](programs/) | Pick-and-place programs, one per card slot |
-| [`systemd/`](systemd/) | systemd unit template for the server |
+| [`systemd/`](systemd/) | systemd unit for the server |
 
 ## Hardware
 
@@ -129,25 +129,23 @@ and waits until the robot is idle again.
 ## Autostart
 
 [`systemd/delta-opcua-server.service`](systemd/delta-opcua-server.service)
-is a unit template that starts `delta-opcua-server` at boot. It reads its
-configuration from `.env` in the module directory (one `NAME=value` per line,
-see [Configuration](#configuration)); set at least `DELTA_EE_PORT` there. The
-service user must be allowed to open the serial port (`dialout`).
+starts `delta-opcua-server` at boot. It reads its configuration from `.env` in
+the module directory (one `NAME=value` per line, see
+[Configuration](#configuration)); set at least `DELTA_EE_PORT` there. The user
+`technikum` must be allowed to open the serial port (`dialout`).
 
 **With the service enabled, the robot runs its reference move whenever the
 module computer boots.** Enable it only if the work area is guaranteed to be
 clear at that time. The service is never restarted automatically: after a
 failure, check the work area and start it by hand.
 
-Run the commands from the module directory as the user that owns the virtual
-environment. They replace the placeholders in the templates and install them
-into `/etc/systemd/system/`:
+The unit runs as the user `technikum` and expects the module in
+`/home/technikum/src/Delta-Robot-Module` with its virtual environment in
+`.venv`; adapt `User=` and the paths for another installation. Install it from
+the module directory:
 
 ```bash
-for unit in systemd/*.service; do
-    sed -e "s|@USER@|$USER|g" -e "s|@HOME@|$HOME|g" -e "s|@MODULE_DIR@|$PWD|g" "$unit" \
-        | sudo tee "/etc/systemd/system/$(basename "$unit")" > /dev/null
-done
+sudo cp systemd/*.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now delta-opcua-server.service
 ```
